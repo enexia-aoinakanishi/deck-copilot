@@ -7,13 +7,13 @@
   xsi:type="TaskPaneApp">
 
   <Id>c4e8a1d2-7b93-4f0e-9a56-2b8c7d6e5f4a</Id>
-  <Version>1.1.0.0</Version>
+  <Version>1.1.1.0</Version>
   <ProviderName>Deck Copilot</ProviderName>
   <DefaultLocale>ja-JP</DefaultLocale>
   <DisplayName DefaultValue="Deck Copilot" />
   <Description DefaultValue="PowerPoint 上でスライドを作成・編集・解説します。LiteLLM の URL とキーは作業ウィンドウの設定だけで完結します。Docker やローカルサーバーは不要です。" />
-  <IconUrl DefaultValue="https://cdn.jsdelivr.net/gh/enexia-aoinakanishi/deck-copilot@main/assets/icon-32.png" />
-  <HighResolutionIconUrl DefaultValue="https://cdn.jsdelivr.net/gh/enexia-aoinakanishi/deck-copilot@main/assets/icon-64.png" />
+  <IconUrl DefaultValue="https://enexia-aoinakanishi.github.io/deck-copilot/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://enexia-aoinakanishi.github.io/deck-copilot/assets/icon-64.png" />
   <SupportUrl DefaultValue="https://github.com/enexia-aoinakanishi/deck-copilot" />
 
   <Hosts>
@@ -21,12 +21,12 @@
   </Hosts>
 
   <AppDomains>
-    <AppDomain>https://cdn.jsdelivr.net</AppDomain>
+    <AppDomain>https://enexia-aoinakanishi.github.io</AppDomain>
     <AppDomain>https://hinoki.enexia.co.jp</AppDomain>
   </AppDomains>
 
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://cdn.jsdelivr.net/gh/enexia-aoinakanishi/deck-copilot@main/index.html" />
+    <SourceLocation DefaultValue="https://enexia-aoinakanishi.github.io/deck-copilot/" />
   </DefaultSettings>
 
   <Permissions>ReadWriteDocument</Permissions>
@@ -74,12 +74,12 @@
 
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16x16" DefaultValue="https://cdn.jsdelivr.net/gh/enexia-aoinakanishi/deck-copilot@main/assets/icon-16.png" />
-        <bt:Image id="Icon.32x32" DefaultValue="https://cdn.jsdelivr.net/gh/enexia-aoinakanishi/deck-copilot@main/assets/icon-32.png" />
-        <bt:Image id="Icon.80x80" DefaultValue="https://cdn.jsdelivr.net/gh/enexia-aoinakanishi/deck-copilot@main/assets/icon-80.png" />
+        <bt:Image id="Icon.16x16" DefaultValue="https://enexia-aoinakanishi.github.io/deck-copilot/assets/icon-16.png" />
+        <bt:Image id="Icon.32x32" DefaultValue="https://enexia-aoinakanishi.github.io/deck-copilot/assets/icon-32.png" />
+        <bt:Image id="Icon.80x80" DefaultValue="https://enexia-aoinakanishi.github.io/deck-copilot/assets/icon-80.png" />
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Taskpane.Url" DefaultValue="https://cdn.jsdelivr.net/gh/enexia-aoinakanishi/deck-copilot@main/index.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://enexia-aoinakanishi.github.io/deck-copilot/" />
         <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/enexia-aoinakanishi/deck-copilot" />
       </bt:Urls>
       <bt:ShortStrings>
