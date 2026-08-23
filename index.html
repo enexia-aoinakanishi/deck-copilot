@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deck Copilot</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+    <style>
+      :root {
+        --bg: #0e1014;
+        --bg-elev: #171a21;
+        --bg-input: #1e232c;
+        --stroke: #2c3340;
+        --text: #f4f1ea;
+        --muted: #9aa3b2;
+        --accent: #e8a87c;
+        --accent-2: #7eb8da;
+        --user: #243044;
+        --assistant: #1b222c;
+        --danger: #e07a5f;
+        --ok: #7dcea0;
+        --radius: 12px;
+        font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+      #app {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 100vh;
+      }
+      header.app-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--stroke);
+        background: var(--bg-elev);
+        flex-shrink: 0;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+      .brand .sub {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      #model-select, #settings-toggle, #send-button {
+        font: inherit;
+      }
+      #model-select {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        background: var(--bg-input);
+        color: var(--text);
+        border: 1px solid var(--stroke);
+        border-radius: 8px;
+        padding: 6px 8px;
+      }
+      #settings-toggle {
+        background: var(--bg-input);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        padding: 6px 10px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex: 0 0 auto;
+      }
+      #settings-panel {
+        display: none;
+        padding: 12px;
+        border-bottom: 1px solid var(--stroke);
+        background: var(--bg-elev);
+        flex-shrink: 0;
+        gap: 10px;
+        flex-direction: column;
+      }
+      #settings-panel.open { display: flex; }
+      #settings-panel label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #settings-actions {
+        display: flex;
+        gap: 8px;
+      }
+      #settings-save, #settings-test {
+        font: inherit;
+        flex: 1;
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+        border: 1px solid var(--stroke);
+      }
+      #settings-save { background: var(--accent); color: #1a120c; font-weight: 650; border: none; }
+      #settings-test { background: var(--bg-input); color: var(--text); }
+      #settings-status {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: pre-wrap;
+      }
+      #settings-status[data-kind="ok"] { color: var(--ok); }
+      #settings-status[data-kind="warn"] { color: var(--accent); }
+      #settings-status[data-kind="err"] { color: var(--danger); }
+      #config-chip {
+        padding: 6px 12px 0;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      #instructions-input, #source-input, #prompt-input, #base-url-input, #api-key-input {
+        font: inherit;
+        color: var(--text);
+        background: var(--bg-input);
+        border: 1px solid var(--stroke);
+        border-radius: 8px;
+        padding: 8px;
+        width: 100%;
+      }
+      #instructions-input, #source-input { min-height: 72px; resize: vertical; }
+      #file-protocol-banner {
+        display: none;
+        padding: 8px 12px;
+        background: #3a2418;
+        color: var(--accent);
+        font-size: 12px;
+      }
+      #file-protocol-banner.visible { display: block; }
+      #context-chip {
+        padding: 6px 12px;
+        font-size: 11px;
+        color: var(--muted);
+        border-bottom: 1px solid var(--stroke);
+      }
+      #chat-transcript {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .bubble {
+        max-width: 100%;
+        padding: 10px 12px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .bubble.user { background: var(--user); align-self: flex-end; }
+      .bubble.assistant { background: var(--assistant); border: 1px solid var(--stroke); }
+      .bubble.system { color: var(--muted); font-size: 12px; }
+      .suggestions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .suggestions button {
+        text-align: left;
+        background: var(--bg-elev);
+        color: var(--text);
+        border: 1px solid var(--stroke);
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+      }
+      #composer {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+        border-top: 1px solid var(--stroke);
+        background: var(--bg-elev);
+        flex-shrink: 0;
+      }
+      #prompt-input {
+        min-height: 64px;
+        resize: vertical;
+        width: 100%;
+      }
+      #send-button {
+        background: var(--accent);
+        color: #1a120c;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-weight: 650;
+        cursor: pointer;
+        width: 100%;
+      }
+      #send-button:disabled { opacity: 0.5; cursor: default; }
+      .status-dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--ok);
+        display: inline-block;
+      }
+      .status-dot.off { background: var(--muted); }
+    </style>
+    <script src="./taskpane.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="file-protocol-banner">
+        この画面は PowerPoint のアドインとして開いてください。Docker やターミナルは不要です。
+      </div>
+      <header class="app-header">
+        <div class="brand">
+          <h1>Deck Copilot</h1>
+          <div class="sub"><span id="llm-status" class="status-dot off"></span> LiteLLM · 編集可能なスライド</div>
+        </div>
+        <button type="button" id="settings-toggle" aria-expanded="false" aria-controls="settings-panel">設定</button>
+        <select id="model-select" name="model" aria-label="Model">
+          <optgroup label="Claude 系">
+            <option value="claude-haiku-4-5" selected>claude-haiku-4-5</option>
+            <option value="claude-opus-5">claude-opus-5</option>
+          </optgroup>
+          <optgroup label="GPT 系">
+            <option value="gpt-4.1">gpt-4.1</option>
+            <option value="gpt-4o">gpt-4o</option>
+          </optgroup>
+          <optgroup label="その他">
+            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="smart">smart</option>
+            <option value="fast">fast</option>
+            <option value="__custom__">その他（下に名前を入力）</option>
+          </optgroup>
+        </select>
+      </header>
+
+      <section id="settings-panel" aria-label="Instructions and LiteLLM settings">
+        <p style="margin:0;font-size:12px;color:var(--muted)">
+          会社の LiteLLM にこの画面から直接つなぎます。Docker・Node・ローカルサーバーは使いません。値はこの PowerPoint に保存されます。
+        </p>
+        <label>
+          LiteLLM の URL
+          <input id="base-url-input" type="url" aria-label="LiteLLM base URL" placeholder="https://hinoki.enexia.co.jp/v1" />
+        </label>
+        <label>
+          仮想キー（Bearer）
+          <input id="api-key-input" type="password" autocomplete="off" aria-label="LiteLLM API key" placeholder="sk-…" />
+        </label>
+        <label>
+          リストにないモデル名
+          <input id="model-custom-input" type="text" aria-label="Custom model" placeholder="例: claude-haiku-4-5" />
+        </label>
+        <label>
+          毎回付ける指示
+          <textarea id="instructions-input" name="instructions" aria-label="Instructions" placeholder="タイトルは結論にする。箇条書きは12語以内。"></textarea>
+        </label>
+        <label>
+          ソーステキスト（任意。スライドの元にする文書）
+          <textarea id="source-input" name="source" aria-label="Pasted source text" placeholder="メモ、見出し付きの文書、議事録などを貼り付け"></textarea>
+        </label>
+        <div id="settings-actions">
+          <button type="button" id="settings-test">接続をテスト</button>
+          <button type="button" id="settings-save">設定を保存</button>
+        </div>
+        <div id="settings-status" role="status"></div>
+      </section>
+
+      <div id="config-chip">未設定 — 設定に URL と仮想キーを保存してください（サーバー起動は不要）</div>
+      <div id="context-chip">デッキ未読み込み</div>
+
+      <div id="chat-transcript" role="log" aria-live="polite" aria-label="Chat transcript">
+        <div class="bubble system">
+          PowerPoint 上でスライドを作成・書き換え・解説します。ChatGPT / Claude へのログインは不要です。設定の LiteLLM だけを使います。
+        </div>
+        <div class="suggestions">
+          <button type="button" data-fill="10-slide board update from these notes: Q3 revenue up 12% to $4.2M; churn 2.1%; hiring 8 engineers; risks: APAC latency; next: launch EU region.">メモから10枚のボード資料</button>
+          <button type="button" data-fill="Rewrite the selected slide for executives">選択中のスライドを役員向けに書き換え</button>
+          <button type="button" data-fill="Add a risks slide after slide 2">2枚目の後ろにリスクスライドを追加</button>
+          <button type="button" data-fill="What is the story of this deck?">このデッキのストーリーは？</button>
+        </div>
+      </div>
+
+      <form id="composer">
+        <textarea id="prompt-input" name="prompt" aria-label="Prompt input" placeholder="スライド作成、書き換え、デッキの説明を日本語で指示…"></textarea>
+        <button type="submit" id="send-button">送信</button>
+      </form>
+    </div>
+  </body>
+</html>
