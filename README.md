@@ -2,7 +2,7 @@
 
 PowerPoint の作業ウィンドウでスライドを作る・直す・読むアドインです。
 
-ChatGPT / Claude の PowerPoint アドインと同じく、**利用者は Docker も Node もローカルサーバーも起動しません。** 画面は静的ファイル、LLM は会社の LiteLLM にこの画面から直接つなぎます。URL・仮想キー・モデル・指示は **すべて PowerPoint の「設定」** に保存します。
+ChatGPT / Claude の PowerPoint アドインと同じく、**利用者は Docker も Node もローカルサーバーも起動しません。** 画面は静的ファイル、LLM は **Google Cloud 上の社内 LiteLLM**（`https://hinoki.enexia.co.jp/v1`）にこの画面から直接つなぎます。仮想キー・モデル・指示は **すべて PowerPoint の「設定」** に保存します。
 
 ## 使う（非エンジニア）
 
@@ -11,8 +11,8 @@ ChatGPT / Claude の PowerPoint アドインと同じく、**利用者は Docker
    （Mac なら一度アップロードすれば、ホームに **Deck Copilot** が出ます）
 3. ホーム → **Deck Copilot**
 4. **設定** を開く
-   - LiteLLM の URL（既定: `https://hinoki.enexia.co.jp/v1`）
-   - 仮想キー
+   - LiteLLM の URL（既定で GCP の `https://hinoki.enexia.co.jp/v1` が入っています）
+   - 仮想キー（社内 LiteLLM のもの）
    - モデル（Claude 系 / GPT 系 / 手入力）
    - 毎回付ける指示
 5. **接続をテスト** → **設定を保存**

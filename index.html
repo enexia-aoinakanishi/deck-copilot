@@ -249,15 +249,15 @@
 
       <section id="settings-panel" aria-label="Instructions and LiteLLM settings">
         <p style="margin:0;font-size:12px;color:var(--muted)">
-          会社の LiteLLM にこの画面から直接つなぎます。Docker・Node・ローカルサーバーは使いません。値はこの PowerPoint に保存されます。
+          Google Cloud 上の社内 LiteLLM（hinoki）にこの画面から直接つなぎます。手元でサーバーは起動しません。仮想キーだけ入れて保存してください。
         </p>
         <label>
-          LiteLLM の URL
-          <input id="base-url-input" type="url" aria-label="LiteLLM base URL" placeholder="https://hinoki.enexia.co.jp/v1" />
+          LiteLLM の URL（Google Cloud）
+          <input id="base-url-input" type="url" aria-label="LiteLLM base URL" value="https://hinoki.enexia.co.jp/v1" placeholder="https://hinoki.enexia.co.jp/v1" />
         </label>
         <label>
           仮想キー（Bearer）
-          <input id="api-key-input" type="password" autocomplete="off" aria-label="LiteLLM API key" placeholder="sk-…" />
+          <input id="api-key-input" type="password" autocomplete="off" aria-label="LiteLLM API key" placeholder="社内 LiteLLM の仮想キー" />
         </label>
         <label>
           リストにないモデル名
@@ -278,12 +278,12 @@
         <div id="settings-status" role="status"></div>
       </section>
 
-      <div id="config-chip">未設定 — 設定に URL と仮想キーを保存してください（サーバー起動は不要）</div>
+      <div id="config-chip">未設定 — 社内 LiteLLM（GCP / hinoki）の仮想キーを設定に保存してください</div>
       <div id="context-chip">デッキ未読み込み</div>
 
       <div id="chat-transcript" role="log" aria-live="polite" aria-label="Chat transcript">
         <div class="bubble system">
-          PowerPoint 上でスライドを作成・書き換え・解説します。ChatGPT / Claude へのログインは不要です。設定の LiteLLM だけを使います。
+          PowerPoint 上でスライドを作成・書き換え・解説します。ChatGPT / Claude へのログインは不要です。LLM は Google Cloud 上の社内 LiteLLM を使います。
         </div>
         <div class="suggestions">
           <button type="button" data-fill="10-slide board update from these notes: Q3 revenue up 12% to $4.2M; churn 2.1%; hiring 8 engineers; risks: APAC latency; next: launch EU region.">メモから10枚のボード資料</button>

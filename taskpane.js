@@ -1204,7 +1204,7 @@ ${input.sourceText.trim()}` : "",
     el("llm-status")?.classList.toggle("off", !ready);
     const chip = el("config-chip");
     if (chip) {
-      chip.textContent = ready ? `LiteLLM \u8A2D\u5B9A\u6E08\u307F \xB7 ${settings.model}` : "\u672A\u8A2D\u5B9A \u2014 \u8A2D\u5B9A\u306B URL \u3068\u4EEE\u60F3\u30AD\u30FC\u3092\u4FDD\u5B58\u3057\u3066\u304F\u3060\u3055\u3044\uFF08\u30B5\u30FC\u30D0\u30FC\u8D77\u52D5\u306F\u4E0D\u8981\uFF09";
+      chip.textContent = ready ? `LiteLLM \u8A2D\u5B9A\u6E08\u307F \xB7 ${settings.model}` : "\u672A\u8A2D\u5B9A \u2014 \u793E\u5185 LiteLLM\uFF08GCP / hinoki\uFF09\u306E\u4EEE\u60F3\u30AD\u30FC\u3092\u8A2D\u5B9A\u306B\u4FDD\u5B58\u3057\u3066\u304F\u3060\u3055\u3044";
     }
   }
   function applySettingsToDom() {
@@ -1313,7 +1313,7 @@ ${input.sourceText.trim()}` : "",
     setSettingsStatus("\u63A5\u7D9A\u3057\u3066\u3044\u307E\u3059\u2026", "");
     const result = await probeLiteLLM(gw);
     if (result.ok) {
-      setSettingsStatus(`\u63A5\u7D9A\u3067\u304D\u307E\u3057\u305F\uFF08${gw.model}\uFF09\u3002Docker \u3084\u30ED\u30FC\u30AB\u30EB\u30B5\u30FC\u30D0\u30FC\u306F\u4F7F\u3063\u3066\u3044\u307E\u305B\u3093\u3002`, "ok");
+      setSettingsStatus(`Google Cloud \u306E LiteLLM \u306B\u63A5\u7D9A\u3067\u304D\u307E\u3057\u305F\uFF08${gw.model} / ${gw.baseUrl}\uFF09\u3002`, "ok");
     } else {
       setSettingsStatus(`\u63A5\u7D9A\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F: ${result.detail}`, "err");
     }
